@@ -63,12 +63,19 @@ GET /stream/:type/:id.json?season=1&episode=1
 Parameters:
 - `type`: `movie` or `series`
 - `id`: IMDB ID (e.g., `tt1234567`)
-- `season`: (optional) Season number for series
-- `episode`: (optional) Episode number for series
+- `id` for series also supports tuple form: `tt14186672:1:1` (`imdb:season:episode`)
+- `season`: (optional) Season number for series (query mode compatibility)
+- `episode`: (optional) Episode number for series (query mode compatibility)
 
 Example:
 ```bash
 curl http://localhost:27828/stream/movie/tt0468569.json
+```
+
+Series examples:
+```bash
+curl http://localhost:27828/stream/series/tt14186672:1:1.json
+curl "http://localhost:27828/stream/series/tt14186672.json?season=1&episode=1"
 ```
 
 #### Health Check
